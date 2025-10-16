@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>QR復号ページ</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <style>
+    body { font-family: sans-serif; padding: 2em; }
+    input, textarea { width: 100%; margin-top: 1em; padding: 0.5em; }
+    button { margin-top: 1em; padding: 0.5em 1em; }
+  </style>
+</head>
+<body>
+  <h2>🔐 QRコード復号ツール</h2>
+  <label>暗号化文字列（QRから取得）</label>
+  <textarea id="encrypted" rows="4" placeholder="U2FsdGVkX1..."></textarea>
+
+  <label>パスワード</label>
+  <input type="password" id="password" placeholder="復号用パスワード">
+
+  <button onclick="decrypt()">復号する</button>
+
+  <h3>✅ 復号結果：</h3>
+  <div id="result" style="white-space: pre-wrap;"></div>
+
+  <script>
+    function decrypt() {
+      const encrypted = document.getElementById("encrypted").value.trim();
+      const password = document.getElementById("password").value;
+      try {
+        const decrypted = CryptoJS.AES.decrypt(encrypted, password);
+        const text = decrypted.toString(CryptoJS.enc.Utf8);
+        document.getElementById("result").innerText = text || "❌ 復号失敗（パスワードが違うか形式が不正）";
+      } catch (e) {
+        document.getElementById("result").innerText = "❌ 復号エラー：" + e;
+      }
+    }
+  </script>
+</body>
+</html>
